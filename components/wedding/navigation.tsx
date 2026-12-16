@@ -81,11 +81,6 @@ export function Navigation({ lang, setLang }: NavigationProps) {
             {links.map((link) => (
               <Link key={link.href} onClick={closeMenu} aria-current={link.active ? 'page' : undefined} className={`text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a7946] ${link.active ? 'font-semibold text-[#9a7946]' : ''}`} href={link.href}>{link.label}</Link>
             ))}
-            <div className="flex gap-3 border-t border-[#d9cbb6] pt-4 text-sm">
-              <button onClick={() => setLang('my')} aria-pressed={lang === 'my'}>မြန်မာ</button>
-              <span aria-hidden="true">|</span>
-              <button onClick={() => setLang('en')} aria-pressed={lang === 'en'}>English</button>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
