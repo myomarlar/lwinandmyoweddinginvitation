@@ -150,6 +150,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
         </form>
       </div>
       <div className="mx-auto mt-14 max-w-6xl border-t border-[#c7ad7d]/50 pt-8 md:mt-16">
+        <h3 className="mb-5 font-serif text-xl text-[#3d1c24]">{labels.wishesListTitle}</h3>
         <ul aria-live="polite" className="grid max-h-96 gap-4 overflow-y-auto overscroll-contain pr-2 md:grid-cols-2 lg:grid-cols-3">
           {wishes.length === 0
             ? <li className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-8 text-center md:col-span-2"><h3 className="font-serif text-lg italic leading-7 text-[#75685f]">{labels.wishesEmpty}</h3></li>

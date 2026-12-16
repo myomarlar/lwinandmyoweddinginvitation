@@ -65,6 +65,7 @@ type LocaleCopy = {
   wishesKicker: string
   wishesTitle: string
   wishesDescription: string
+  wishesListTitle: string
   wishesName: string
   wishesMessage: string
   wishesPlaceholder: string
@@ -138,6 +139,7 @@ const englishCopy: LocaleCopy = {
   wishesKicker: 'A NOTE FOR THE COUPLE',
   wishesTitle: 'Share a wish with us',
   wishesDescription: 'We would love to hear your thoughts and wishes for our new beginning.',
+  wishesListTitle: 'Wishes from friends and family',
   wishesName: 'Your name',
   wishesMessage: 'Your message',
   wishesPlaceholder: 'Write a message for the couple…',
@@ -209,6 +211,7 @@ const myanmarCopy: LocaleCopy = {
   wishesKicker: 'မင်္ဂလာမောင်နှံထံသို့ ဆုမွန်ကောင်း',
   wishesTitle: 'ဆုမွန်ကောင်းလေး ရေးပေးပါ',
   wishesDescription: 'ကျွန်ုပ်တို့၏ ဘဝသစ်အတွက် ဆုမွန်ကောင်းများကို မျှဝေပေးပါ။',
+  wishesListTitle: 'မိတ်ဆွေများနှင့် မိသားစုထံမှ ဆုမွန်ကောင်းများ',
   wishesName: 'အမည်',
   wishesMessage: 'စာတို',
   wishesPlaceholder: 'မင်္ဂလာမောင်နှံအတွက် စာတိုရေးပါ…',
