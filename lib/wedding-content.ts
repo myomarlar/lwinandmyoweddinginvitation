@@ -66,13 +66,14 @@ type LocaleCopy = {
   wishesTitle: string
   wishesDescription: string
   wishesListTitle: string
+  wishesSampleMessage: string
+  wishesSampleName: string
   wishesName: string
   wishesMessage: string
   wishesPlaceholder: string
   wishesSubmit: string
   wishesSuccess: string
   wishesError: string
-  wishesEmpty: string
   wishesEdit: string
   wishesDelete: string
   wishesSave: string
@@ -139,14 +140,15 @@ const englishCopy: LocaleCopy = {
   wishesKicker: 'A NOTE FOR THE COUPLE',
   wishesTitle: 'Share a wish with us',
   wishesDescription: 'We would love to hear your thoughts and wishes for our new beginning.',
-  wishesListTitle: 'Wishes from friends and family',
+  wishesListTitle: 'Be the first to leave a wish',
   wishesName: 'Your name',
   wishesMessage: 'Your message',
   wishesPlaceholder: 'Write a message for the couple…',
   wishesSubmit: 'Leave a wish',
   wishesSuccess: 'Thank you! Your wish now appears in the box below.',
   wishesError: 'We could not send your wish. Please try again.',
-  wishesEmpty: 'Be the first to leave a wish.',
+  wishesSampleMessage: 'Wishing you a lifetime of love and happiness',
+  wishesSampleName: 'May',
   wishesEdit: 'Edit your wish',
   wishesDelete: 'Delete your wish',
   wishesSave: 'Save changes',
@@ -211,14 +213,15 @@ const myanmarCopy: LocaleCopy = {
   wishesKicker: 'မင်္ဂလာမောင်နှံထံသို့ ဆုမွန်ကောင်း',
   wishesTitle: 'ဆုမွန်ကောင်းလေး ရေးပေးပါ',
   wishesDescription: 'ကျွန်ုပ်တို့၏ ဘဝသစ်အတွက် ဆုမွန်ကောင်းများကို မျှဝေပေးပါ။',
-  wishesListTitle: 'မိတ်ဆွေများနှင့် မိသားစုထံမှ ဆုမွန်ကောင်းများ',
+  wishesListTitle: 'ပထမဆုံး ဆုမွန်ကောင်းရေးပေးသူ ဖြစ်လိုက်ပါ',
   wishesName: 'အမည်',
   wishesMessage: 'စာတို',
   wishesPlaceholder: 'မင်္ဂလာမောင်နှံအတွက် စာတိုရေးပါ…',
   wishesSubmit: 'ဆုမွန်ကောင်းပေးရန်',
   wishesSuccess: 'ကျေးဇူးတင်ပါသည်။ သင့်ဆုမွန်ကောင်းကို အောက်တွင် တိုက်ရိုက်ဖော်ပြထားပါသည်။',
   wishesError: 'စာတိုပို့၍မရပါ။ ထပ်မံကြိုးစားကြည့်ပါ။',
-  wishesEmpty: 'ပထမဆုံး ဆုမွန်ကောင်းရေးပေးသူ ဖြစ်လိုက်ပါ။',
+  wishesSampleMessage: 'Wishing you a lifetime of love and happiness',
+  wishesSampleName: 'May',
   wishesEdit: 'သင့်ဆုမွန်ကောင်းကို ပြင်ဆင်ရန်',
   wishesDelete: 'သင့်ဆုမွန်ကောင်းကို ဖျက်ရန်',
   wishesSave: 'ပြင်ဆင်ချက်များ သိမ်းရန်',

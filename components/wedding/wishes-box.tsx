@@ -153,7 +153,10 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
         <h3 className="mb-5 font-serif text-xl text-[#3d1c24]">{labels.wishesListTitle}</h3>
         <ul aria-live="polite" className="grid max-h-96 gap-4 overflow-y-auto overscroll-contain pr-2 md:grid-cols-2 lg:grid-cols-3">
           {wishes.length === 0
-            ? <li className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-8 text-center md:col-span-2"><h3 className="font-serif text-lg italic leading-7 text-[#75685f]">{labels.wishesEmpty}</h3></li>
+            ? <li className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-5">
+                <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{labels.wishesSampleMessage}</p>
+                <p className="mt-3 text-sm tracking-[.04em] text-[#8f6e3d]">{labels.wishesSampleName}</p>
+              </li>
             : wishes.map((wish) => (
                 <li key={wish.id} className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-5 transition-colors hover:border-[#b99c69]">
                   {editingWishId === wish.id ? (
