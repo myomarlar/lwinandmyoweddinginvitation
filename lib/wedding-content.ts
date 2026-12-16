@@ -41,6 +41,7 @@ type LocaleCopy = {
   monastery: string
   receptionVenue: string
   address: string
+  constructionStop: string
   ybsRoutes: string
   receptionAddress: string
   dateYangon: string
@@ -121,6 +122,7 @@ const englishCopy: LocaleCopy = {
   monastery: 'Yangon Ceremony Venue',
   receptionVenue: 'Mawlamyinegyun Wedding Ceremony Venue',
   address: 'Shwehinthar Monastery',
+  constructionStop: 'Construction Stop',
   ybsRoutes: 'YBS routes: 4 / 5 / 32 / 33 / 34 / 42 / 76 / 80 / 95',
   receptionAddress: 'Tha Pyay Tun Hall, Mawlamyinegyun, Myanmar',
   dateYangon: 'February 11, 2027 (Thursday)',
@@ -202,6 +204,7 @@ const myanmarCopy: LocaleCopy = {
   monastery: 'ရန်ကုန် မင်္ဂလာအခမ်းအနားကျင်းပရာနေရာ',
   receptionVenue: 'မော်လမြိုင်ကျွန်း မင်္ဂလာအခမ်းအနားကျင်းပရာနေရာ',
   address: 'ရွှေဟင်္သာဘုန်းကြီးကျောင်း',
+  constructionStop: 'ဆောက်လုပ်ရေးမှတ်တိုင်',
   ybsRoutes: 'YBS ကားလိုင်းများ: 4 / 5 / 32 / 33 / 34 / 42 / 76 / 80 / 95',
   receptionAddress: 'သပြေထွန်း၊ မော်လမြိုင်ကျွန်း၊ မြန်မာ',
   dateYangon: '၂၀၂၇ ဖေဖော်ဝါရီ ၁၁ ရက် (ကြာသပတေးနေ့)',
