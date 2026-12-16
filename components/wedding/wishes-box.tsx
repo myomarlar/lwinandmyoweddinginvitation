@@ -31,6 +31,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
         setStatus('error')
         return
       }
+      if (result.wish) setWishes((current) => [result.wish, ...current].slice(0, 24))
       setGuestName('')
       setMessage('')
       setWebsite('')
@@ -69,7 +70,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
               onChange={(event) => setMessage(event.target.value)}
               placeholder={labels.wishesPlaceholder}
               maxLength={500}
-              rows={4}
+              rows={3}
               required
               className="mt-2 block w-full resize-y border border-[#ded5c7] bg-white px-4 py-3 text-sm leading-7 text-[#443832] outline-none transition placeholder:text-[#9b9086] focus:border-[#9a7946]"
             />

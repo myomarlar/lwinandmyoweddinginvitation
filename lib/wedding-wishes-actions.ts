@@ -8,7 +8,7 @@ import { isWeddingModerator } from '@/lib/wedding-moderation-auth'
 import { db } from '@/lib/db'
 import { weddingWishes } from '@/lib/db/schema'
 import type { WeddingEvent } from '@/lib/wedding-wishes-types'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 
 const wishSchema = z.object({
   event: z.enum(['yangon', 'reception']),
@@ -21,15 +21,17 @@ export async function createWeddingWish(input: unknown) {
   const parsed = wishSchema.safeParse(input)
   if (!parsed.success) return { ok: false as const }
 
-  if (parsed.data.website.trim()) return { ok: true as const }
+  if (parsed.data.website.trim()) return { ok: true as const, wish: null }
 
-  await insertWeddingWish({
+  const wish = await insertWeddingWish({
     event: parsed.data.event as WeddingEvent,
     guestName: parsed.data.guestName,
     message: parsed.data.message,
   })
 
-  return { ok: true as const }
+  revalidatePath('/yangon')
+  revalidatePath('/mawlamyinekyun')
+  return { ok: true as const, wish }
 }
 
 export async function loginModerator(_previousState: { error: string | null }, formData: FormData) {
@@ -52,20 +54,44 @@ export async function logoutModerator() {
   redirect('/moderation')
 }
 
-export async function moderateWeddingWish(id: number, status: 'approved' | 'rejected') {
+const editWishSchema = z.object({
+  id: z.number().int().positive(),
+  guestName: z.string().trim().min(1).max(80),
+  message: z.string().trim().min(1).max(500),
+})
+
+export async function editWeddingWish(input: unknown) {
   if (!(await isWeddingModerator())) return { ok: false as const, error: 'Your moderator session has expired. Sign in again.' }
 
-  const validId = z.number().int().positive().safeParse(id)
-  const validStatus = z.enum(['approved', 'rejected']).safeParse(status)
-  if (!validId.success || !validStatus.success) return { ok: false as const, error: 'Invalid moderation request.' }
+  const parsed = editWishSchema.safeParse(input)
+  if (!parsed.success) return { ok: false as const, error: 'Enter a name and message within the allowed limits.' }
 
   const [updated] = await db
     .update(weddingWishes)
-    .set({ status: validStatus.data })
-    .where(and(eq(weddingWishes.id, validId.data), eq(weddingWishes.status, 'pending')))
+    .set({ guestName: parsed.data.guestName, message: parsed.data.message })
+    .where(and(eq(weddingWishes.id, parsed.data.id), inArray(weddingWishes.status, ['approved', 'pending'])))
     .returning({ id: weddingWishes.id })
 
-  if (!updated) return { ok: false as const, error: 'This wish was already reviewed or no longer exists.' }
+  if (!updated) return { ok: false as const, error: 'This wish no longer exists.' }
+
+  revalidatePath('/moderation')
+  revalidatePath('/yangon')
+  revalidatePath('/mawlamyinekyun')
+  return { ok: true as const }
+}
+
+export async function deleteWeddingWish(id: unknown) {
+  if (!(await isWeddingModerator())) return { ok: false as const, error: 'Your moderator session has expired. Sign in again.' }
+
+  const validId = z.number().int().positive().safeParse(id)
+  if (!validId.success) return { ok: false as const, error: 'Invalid wish.' }
+
+  const [deleted] = await db
+    .delete(weddingWishes)
+    .where(and(eq(weddingWishes.id, validId.data), inArray(weddingWishes.status, ['approved', 'pending'])))
+    .returning({ id: weddingWishes.id })
+
+  if (!deleted) return { ok: false as const, error: 'This wish no longer exists.' }
 
   revalidatePath('/moderation')
   revalidatePath('/yangon')

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { weddingWishes } from '@/lib/db/schema'
 import type { WeddingEvent, WeddingWish } from '@/lib/wedding-wishes-types'
@@ -19,18 +19,18 @@ export async function getWeddingWishes(event: WeddingEvent): Promise<WeddingWish
   const rows = await db
     .select()
     .from(weddingWishes)
-    .where(and(eq(weddingWishes.event, event), eq(weddingWishes.status, 'approved')))
+    .where(and(eq(weddingWishes.event, event), inArray(weddingWishes.status, ['approved', 'pending'])))
     .orderBy(desc(weddingWishes.createdAt), desc(weddingWishes.id))
     .limit(24)
 
   return rows.map(toWeddingWish)
 }
 
-export async function getPendingWeddingWishes(): Promise<WeddingWish[]> {
+export async function getManageableWeddingWishes(): Promise<WeddingWish[]> {
   const rows = await db
     .select()
     .from(weddingWishes)
-    .where(eq(weddingWishes.status, 'pending'))
+    .where(inArray(weddingWishes.status, ['approved', 'pending']))
     .orderBy(desc(weddingWishes.createdAt), desc(weddingWishes.id))
     .limit(100)
 
@@ -42,7 +42,7 @@ export async function insertWeddingWish(input: {
   guestName: string
   message: string
 }): Promise<WeddingWish> {
-  const [row] = await db.insert(weddingWishes).values({ ...input, status: 'pending' }).returning()
+  const [row] = await db.insert(weddingWishes).values({ ...input, status: 'approved' }).returning()
   if (!row) throw new Error('Wish insert returned no row')
   return toWeddingWish(row)
 }
