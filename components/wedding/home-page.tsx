@@ -16,6 +16,10 @@ const heroImage = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image
 
 type GalleryImage = { src: string; alt: string }
 
+function wrapGalleryIndex(index: number, length: number) {
+  return length > 0 ? ((index % length) + length) % length : 0
+}
+
 function Countdown({ lang }: { lang: Language }) {
   const [now, setNow] = useState(0)
   useEffect(() => { setNow(Date.now()); const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer) }, [])
@@ -107,8 +111,11 @@ function GalleryImageViewer({ image, onClose, onPrevious, onNext }: { image: Gal
   )
 }
 
-export function HomePage({ initialWishes, galleryImages }: { initialWishes: WeddingWish[]; galleryImages: GalleryImage[] }) {
-  const homeGalleryImages = galleryImages
+export function HomePage({ initialWishes, galleryImages = [] }: { initialWishes: WeddingWish[]; galleryImages?: GalleryImage[] }) {
+  const homeGalleryImages = Array.isArray(galleryImages)
+    ? galleryImages.filter((image): image is GalleryImage => Boolean(image?.src && image?.alt))
+    : []
+  const galleryLength = homeGalleryImages.length
   const prefersReducedMotion = useReducedMotion()
   const [lang, setLang] = useState<Language>('en')
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null)
@@ -135,19 +142,20 @@ export function HomePage({ initialWishes, galleryImages }: { initialWishes: Wedd
   }, [])
 
   useEffect(() => {
-    if (!isAutoPlaying || !isGalleryVisible || selectedImageIndex !== null) return
+    if (galleryLength === 0 || !isAutoPlaying || !isGalleryVisible || selectedImageIndex !== null) return
     const timer = window.setInterval(() => {
-      setGalleryIndex((current) => (current + 1) % homeGalleryImages.length)
+      setGalleryIndex((current) => wrapGalleryIndex(current + 1, galleryLength))
     }, 2000)
     return () => window.clearInterval(timer)
-  }, [isAutoPlaying, isGalleryVisible, selectedImageIndex])
+  }, [galleryLength, isAutoPlaying, isGalleryVisible, selectedImageIndex])
 
   const navigateGallery = (direction: -1 | 1) => {
-    setGalleryIndex((current) => (current + direction + homeGalleryImages.length) % homeGalleryImages.length)
+    if (galleryLength === 0) return
+    setGalleryIndex((current) => wrapGalleryIndex(current + direction, galleryLength))
   }
   const navigatePhoto = (direction: -1 | 1) => {
-    if (selectedImageIndex === null) return
-    const nextIndex = (selectedImageIndex + direction + homeGalleryImages.length) % homeGalleryImages.length
+    if (selectedImageIndex === null || galleryLength === 0) return
+    const nextIndex = wrapGalleryIndex(selectedImageIndex + direction, galleryLength)
     setSelectedImageIndex(nextIndex)
     setGalleryIndex(nextIndex)
   }
@@ -198,8 +206,8 @@ export function HomePage({ initialWishes, galleryImages }: { initialWishes: Wedd
           }}
           onPointerCancel={() => { galleryPointerStart.current = null; galleryDidSwipe.current = false }}
         >
-          {[-2, -1, 0, 1, 2].map((offset) => {
-            const imageIndex = (galleryIndex + offset + homeGalleryImages.length) % homeGalleryImages.length
+          {galleryLength > 0 ? [-2, -1, 0, 1, 2].map((offset) => {
+            const imageIndex = wrapGalleryIndex(galleryIndex + offset, galleryLength)
             const image = homeGalleryImages[imageIndex]
             const distance = Math.abs(offset)
             const scale = distance === 0 ? 1 : distance === 1 ? 0.9 : 0.78
@@ -211,7 +219,7 @@ export function HomePage({ initialWishes, galleryImages }: { initialWishes: Wedd
 
             return (
               <button
-                key={imageIndex}
+                key={`${offset}-${imageIndex}`}
                 type="button"
                 aria-label={`View larger: ${image.alt}`}
                 onClick={(event) => {
@@ -244,14 +252,22 @@ export function HomePage({ initialWishes, galleryImages }: { initialWishes: Wedd
                 />
               </button>
             )
-          })}
+          }) : (
+            <p className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center text-sm leading-6 text-[#75685f]">
+              Wedding photos will appear here soon.
+            </p>
+          )}
         </div>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <button type="button" data-gallery-control aria-label="Previous gallery photo" onClick={() => navigateGallery(-1)} className="flex size-10 items-center justify-center rounded-full border border-[#443832]/45 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"><ChevronLeft size={18}/></button>
-          <button type="button" data-gallery-control aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'} aria-pressed={isAutoPlaying} onClick={() => setIsAutoPlaying((playing) => !playing)} className="flex size-9 items-center justify-center rounded-full border border-[#443832]/30 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]">{isAutoPlaying ? <Pause size={14}/> : <Play size={14}/>}</button>
-          <button type="button" data-gallery-control aria-label="Next gallery photo" onClick={() => navigateGallery(1)} className="flex size-10 items-center justify-center rounded-full border border-[#443832]/45 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"><ChevronRight size={18}/></button>
-        </div>
-        <p aria-live={isAutoPlaying ? 'off' : 'polite'} className="sr-only">{galleryIndex + 1} / {homeGalleryImages.length}</p>
+        {galleryLength > 0 && (
+          <>
+            <div className="mt-4 flex items-center justify-center gap-3">
+              <button type="button" data-gallery-control aria-label="Previous gallery photo" onClick={() => navigateGallery(-1)} className="flex size-10 items-center justify-center rounded-full border border-[#443832]/45 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"><ChevronLeft size={18}/></button>
+              <button type="button" data-gallery-control aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'} aria-pressed={isAutoPlaying} onClick={() => setIsAutoPlaying((playing) => !playing)} className="flex size-9 items-center justify-center rounded-full border border-[#443832]/30 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]">{isAutoPlaying ? <Pause size={14}/> : <Play size={14}/>}</button>
+              <button type="button" data-gallery-control aria-label="Next gallery photo" onClick={() => navigateGallery(1)} className="flex size-10 items-center justify-center rounded-full border border-[#443832]/45 bg-[#f6f4f8] text-[#443832] transition-colors hover:bg-[#3d1c24] hover:text-[#faf7f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"><ChevronRight size={18}/></button>
+            </div>
+            <p aria-live={isAutoPlaying ? 'off' : 'polite'} className="sr-only">{galleryIndex + 1} / {galleryLength}</p>
+          </>
+        )}
       </div>
     </section>
     <WishesBox event="yangon" lang={lang} initialWishes={initialWishes} />
