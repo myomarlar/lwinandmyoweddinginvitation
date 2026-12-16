@@ -36,7 +36,7 @@ export function EventPage({ event, initialWishes, galleryImages }: Props) {
   const eventDate = traditional ? t.dateYangon : t.dateReception
   const heroEventDate = eventDate
   const eventTime = traditional ? t.timeYangon : t.timeReception
-  const mapUrl = traditional ? 'https://maps.app.goo.gl/FMfQTYEwY7k6XZ1e6' : 'https://www.google.com/maps/search/?api=1&query=Mawlamyinegyun%2C+Myanmar'
+  const mapUrl = traditional ? 'https://maps.app.goo.gl/qVuoQkQmu4VgkBdb8' : 'https://www.google.com/maps/search/?api=1&query=Mawlamyinegyun%2C+Myanmar'
   const mapEmbedUrl = traditional ? 'https://maps.google.com/maps?output=embed&q=R63G%2B69%20Yangon' : 'https://maps.google.com/maps?output=embed&q=Mawlamyinegyun%2C+Myanmar'
   const form = useForm<RSVPValues>()
 
