@@ -48,5 +48,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-snowfall { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 .snow-crystal-rain span, .event-snowfall span { position: absolute; top: -24px; left: var(--flake-x); width: var(--flake-size); height: var(--flake-size); color: rgb(232 213 173 / 80%); opacity: .78; filter: drop-shadow(0 1px 3px rgb(61 28 36 / 45%)); animation: snow-crystal-fall var(--flake-duration) linear var(--flake-delay) infinite; }
 @keyframes snow-crystal-fall { from { transform: translate3d(0, -12px, 0) rotate(0deg); } to { transform: translate3d(30px, 105vh, 0) rotate(180deg); } }
-@media (prefers-reduced-motion: reduce) { .snow-crystal-rain, .event-snowfall { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snow-crystal-rain span, .event-snowfall span { top: var(--flake-y); animation: none !important; transform: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
