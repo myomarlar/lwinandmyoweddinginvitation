@@ -21,7 +21,7 @@ export function Navigation({ lang, setLang }: NavigationProps) {
     { href: '/#celebrations', label: t.nav.celebrations, active: false },
     { href: '/#story', label: t.nav.story, active: false },
     { href: '/yangon', label: t.traditional, active: pathname === '/yangon' },
-    { href: '/mawlamyinekyun', label: t.reception, active: pathname === '/mawlamyinekyun' },
+    { href: '/mawlamyinekyun', label: lang === 'en' ? 'Mawlamyinegyun Wedding' : t.reception, active: pathname === '/mawlamyinekyun' },
   ]
   const closeMenu = () => setOpen(false)
 
