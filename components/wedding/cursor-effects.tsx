@@ -21,9 +21,7 @@ export function CursorEffects() {
     const canvas = canvasRef.current
     const cursor = cursorRef.current
     const context = canvas?.getContext('2d')
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (!canvas || !cursor || !context || reduceMotion) return
+    if (!canvas || !cursor || !context) return
 
     let width = 0
     let height = 0

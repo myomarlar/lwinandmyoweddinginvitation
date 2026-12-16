@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Dialog } from '@base-ui/react/dialog'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, MapPin, Pause, Play, Snowflake, X } from 'lucide-react'
 import { copy, type Language } from '@/lib/wedding-content'
 import { Navigation } from '@/components/wedding/navigation'
@@ -116,7 +116,6 @@ export function HomePage({ initialWishes, galleryImages = [] }: { initialWishes:
     ? galleryImages.filter((image): image is GalleryImage => Boolean(image?.src && image?.alt))
     : []
   const galleryLength = homeGalleryImages.length
-  const prefersReducedMotion = useReducedMotion()
   const [lang, setLang] = useState<Language>('en')
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null)
   const galleryImageTriggerRef = useRef<HTMLButtonElement | null>(null)
@@ -128,10 +127,6 @@ export function HomePage({ initialWishes, galleryImages = [] }: { initialWishes:
   const galleryDidSwipe = useRef(false)
   const t = copy[lang]
   const selectedImage = selectedImageIndex === null ? null : homeGalleryImages[selectedImageIndex] ?? null
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setIsAutoPlaying(false)
-  }, [])
 
   useEffect(() => {
     const carousel = galleryCarouselRef.current
@@ -239,7 +234,7 @@ export function HomePage({ initialWishes, galleryImages = [] }: { initialWishes:
                   zIndex: 5 - distance,
                   opacity: distance === 0 ? 1 : distance === 1 ? 0.88 : 0.58,
                   transform: `translate(-50%, -50%) scale(${scale})`,
-                  transition: prefersReducedMotion ? 'none' : 'left 650ms cubic-bezier(.2,.7,.2,1), transform 650ms cubic-bezier(.2,.7,.2,1), opacity 650ms ease',
+                  transition: 'left 650ms cubic-bezier(.2,.7,.2,1), transform 650ms cubic-bezier(.2,.7,.2,1), opacity 650ms ease',
                 } as React.CSSProperties}
               >
                 <Image

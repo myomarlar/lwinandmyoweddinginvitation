@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { MotionConfig } from 'framer-motion'
 import { Cormorant_Garamond, Inter, Noto_Sans_Myanmar } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
@@ -71,8 +72,10 @@ export default function RootLayout({
   return (
     <html lang="my" data-scroll-behavior="smooth" className={`${editorial.variable} ${body.variable} ${myanmar.variable} bg-background`}>
       <body className="font-sans antialiased">
-        {children}
-        <CursorEffects />
+        <MotionConfig reducedMotion="never">
+          {children}
+          <CursorEffects />
+        </MotionConfig>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
