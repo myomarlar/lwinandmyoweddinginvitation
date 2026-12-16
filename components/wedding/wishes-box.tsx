@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { Pencil, Trash2 } from 'lucide-react'
 import { createWeddingWish } from '@/lib/wedding-wishes-actions'
 import { deleteOwnWeddingWish, editOwnWeddingWish } from '@/lib/wedding-wish-owner-actions'
 import { copy, type Language } from '@/lib/wedding-content'
@@ -149,7 +150,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
         </form>
       </div>
       <div className="mx-auto mt-14 max-w-6xl border-t border-[#c7ad7d]/50 pt-8 md:mt-16">
-        <ul aria-live="polite" className="grid max-h-96 gap-4 overflow-y-auto overscroll-contain pr-2 md:grid-cols-2">
+        <ul aria-live="polite" className="grid max-h-96 gap-4 overflow-y-auto overscroll-contain pr-2 md:grid-cols-2 lg:grid-cols-3">
           {wishes.length === 0
             ? <li className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-8 text-center md:col-span-2"><h3 className="font-serif text-lg italic leading-7 text-[#75685f]">{labels.wishesEmpty}</h3></li>
             : wishes.map((wish) => (
@@ -185,20 +186,34 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
                       </div>
                     </form>
                   ) : (
-                    <>
-                      <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{wish.message}</p>
-                      <p className="mt-3 text-sm tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{wish.message}</p>
+                        <p className="mt-3 text-sm tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
+                      </div>
                       {wish.isOwner && (
-                        <div className="mt-3 flex flex-wrap gap-4">
-                          <button type="button" onClick={() => startEditing(wish)} className="min-h-10 text-xs text-[#3d1c24] underline underline-offset-4">
-                            {labels.wishesEdit}
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => startEditing(wish)}
+                            aria-label={labels.wishesEdit}
+                            title={labels.wishesEdit}
+                            className="inline-flex h-10 w-10 items-center justify-center border border-transparent text-[#3d1c24] transition hover:border-[#d9cbb6] hover:bg-[#eee8dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"
+                          >
+                            <Pencil aria-hidden="true" size={17} />
                           </button>
-                          <button type="button" onClick={() => void handleDelete(wish.id)} className="min-h-10 text-xs text-[#75685f] underline underline-offset-4">
-                            {labels.wishesDelete}
+                          <button
+                            type="button"
+                            onClick={() => void handleDelete(wish.id)}
+                            aria-label={labels.wishesDelete}
+                            title={labels.wishesDelete}
+                            className="inline-flex h-10 w-10 items-center justify-center border border-transparent text-[#75685f] transition hover:border-[#d9cbb6] hover:bg-[#eee8dd] hover:text-[#8c3434] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946]"
+                          >
+                            <Trash2 aria-hidden="true" size={17} />
                           </button>
                         </div>
                       )}
-                    </>
+                    </div>
                   )}
                 </li>
               ))}
