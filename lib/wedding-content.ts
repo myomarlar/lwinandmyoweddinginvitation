@@ -104,7 +104,7 @@ const englishCopy: LocaleCopy = {
   locationYangon: 'Yangon, Myanmar',
   locationReception: 'Mawlamyinegyun, Myanmar',
   detailsDate: 'FEBRUARY 11, 2027 (Thursday)',
-  receptionDate: 'FEBRUARY 25, 2027 (THURSDAY)',
+  receptionDate: 'FEBRUARY 25, 2027 (Thursday)',
   countdown: 'COUNTING DOWN TO OUR CELEBRATIONS',
   days: 'Days',
   hours: 'Hours',
