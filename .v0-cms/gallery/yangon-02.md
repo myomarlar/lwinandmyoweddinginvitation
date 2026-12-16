@@ -1,8 +1,8 @@
 ---
-title: Yangon Ceremony — Temple Portrait 2
+title: Yangon Ceremony — Forehead to Forehead
 event: yangon
 order: 2
-image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-NnvxcLUx3RdcuAMD3NnqtVy08IBfZI.png'
-alt: The bride and groom touch foreheads while holding a bouquet beside a white pagoda.
+image: '/v0-cms/gallery/yangon-02.png'
+alt: The couple touch foreheads beside a white pagoda, holding a bouquet.
 status: published
 ---

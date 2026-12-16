@@ -1,8 +1,8 @@
 ---
-title: Yangon Ceremony — Temple Portrait 1
+title: Yangon Ceremony — Seated Together
 event: yangon
 order: 1
-image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-mMGWZa1ZOnOR8vpsuXJhMSl4nqS47U.png'
-alt: The newlyweds seated together in front of a white pagoda, surrounded by trees.
+image: '/v0-cms/gallery/yangon-01.png'
+alt: The couple sit together in traditional wedding attire beside a white pagoda, with trees overhead.
 status: published
 ---

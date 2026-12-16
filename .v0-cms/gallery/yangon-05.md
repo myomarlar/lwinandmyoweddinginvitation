@@ -1,8 +1,8 @@
 ---
-title: Yangon Ceremony — Temple Portrait 5
+title: Yangon Ceremony — A Proposal
 event: yangon
 order: 5
-image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-SLVNni0Z6DxYyrxJCOFR7eBPtesMwV.png'
-alt: The groom kneels beside his standing bride in traditional Burmese wedding attire.
+image: '/v0-cms/gallery/yangon-05.png'
+alt: The groom kneels beside his standing bride and reaches for her hand.
 status: published
 ---

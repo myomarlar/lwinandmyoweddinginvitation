@@ -1,8 +1,8 @@
 ---
-title: Yangon Ceremony — Temple Portrait 4
+title: Yangon Ceremony — Pagoda Steps
 event: yangon
 order: 4
-image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-PhktrOAEyAAmUAqCEzs7J1dIIHUdry.png'
-alt: The couple sit together on monastery steps beneath a white pagoda.
+image: '/v0-cms/gallery/yangon-04.png'
+alt: The couple sit together on the steps in front of an ornate white pagoda.
 status: published
 ---

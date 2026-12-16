@@ -113,8 +113,8 @@ export function PhotoGallery({ images, title }: PhotoGalleryProps) {
                   <Image
                     src={images[imageIndex].src}
                     alt={images[imageIndex].alt}
-                    width={840}
-                    height={1120}
+                    width={864}
+                    height={1152}
                     sizes="(max-width: 640px) 54vw, 210px"
                     className="block aspect-[3/4] w-full object-cover"
                   />
