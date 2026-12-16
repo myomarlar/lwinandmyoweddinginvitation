@@ -17,13 +17,15 @@ function toWeddingWish(row: typeof weddingWishes.$inferSelect, ownerTokenHash?: 
   }
 }
 
-export async function getWeddingWishes(event: WeddingEvent): Promise<WeddingWish[]> {
+export async function getWeddingWishes(event?: WeddingEvent): Promise<WeddingWish[]> {
   const ownerToken = await getWeddingWishOwnerToken()
   const ownerTokenHash = ownerToken ? hashWeddingWishOwnerToken(ownerToken) : undefined
   const rows = await db
     .select()
     .from(weddingWishes)
-    .where(and(eq(weddingWishes.event, event), inArray(weddingWishes.status, ['approved', 'pending'])))
+    .where(event
+      ? and(eq(weddingWishes.event, event), inArray(weddingWishes.status, ['approved', 'pending']))
+      : inArray(weddingWishes.status, ['approved', 'pending']))
     .orderBy(desc(weddingWishes.createdAt), desc(weddingWishes.id))
     .limit(24)
 
