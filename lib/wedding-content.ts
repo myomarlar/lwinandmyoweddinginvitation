@@ -185,7 +185,7 @@ const myanmarCopy: LocaleCopy = {
   reception: 'မော်လမြိုင်ကျွန်း မင်္ဂလာအခမ်းအနား',
   locationYangon: 'ရန်ကုန်၊ မြန်မာ',
   locationReception: 'မော်လမြိုင်ကျွန်း၊ မြန်မာ',
-  detailsDate: '၂၀၂၇ ဖေဖော်ဝါရီ ၁၁ ရက်',
+  detailsDate: '၂၀၂၇ ဖေဖော်ဝါရီ ၁၁ ရက် (ကြာသပတေးနေ့)',
   receptionDate: '၂၀၂၇ ဖေဖော်ဝါရီ ၂၅ ရက် (ကြာသပတေးနေ့)',
   countdown: 'မင်္ဂလာအခမ်းအနားသို့ ရေတွက်ခြင်း',
   days: 'ရက်',
