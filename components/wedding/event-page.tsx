@@ -29,7 +29,7 @@ export function EventPage({ event, initialWishes, galleryImages }: Props) {
         alt: `Wedding photo ${index + 1} of Lwin Moe Htun and Myo MarLar Kyaw`,
       }))
   const traditional = event === 'yangon'
-  const title = traditional ? t.traditionalFull : t.receptionFull
+  const title = traditional ? t.traditionalFull : lang === 'en' ? 'Mawlamyinegyun Wedding Ceremony' : t.receptionFull
   const hero = traditional ? 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZxFwF8jJFzq7DXhs9DUosP887ro4jX.png' : '/mawlamyinekyun-hero.png'
   const venue = traditional ? t.monastery : t.receptionVenue
   const address = traditional ? t.address : t.receptionAddress
