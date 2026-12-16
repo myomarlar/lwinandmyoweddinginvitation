@@ -105,7 +105,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[.8fr_1.2fr] md:items-start md:gap-16">
         <div className="md:pt-4">
           <p className="eyebrow text-[#9a7946]">{labels.wishesKicker}</p>
-          <h2 id="wishes-title" className="mt-4 max-w-md font-serif text-3xl leading-relaxed italic md:text-4xl">{labels.wishesTitle}</h2>
+          <h2 id="wishes-title" className="mt-4 max-w-md font-serif text-3xl leading-relaxed italic md:text-3xl">{labels.wishesTitle}</h2>
           <p className="mt-4 max-w-md text-sm leading-7 text-[#75685f]">{labels.wishesDescription}</p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5 border border-[#c7ad7d]/70 bg-[#faf7f1] p-5 shadow-[0_18px_45px_rgba(61,28,36,.08)] sm:p-8">

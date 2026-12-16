@@ -121,7 +121,7 @@ const englishCopy: LocaleCopy = {
   receptionVenue: 'Mawlamyinegyun Wedding Ceremony Venue',
   address: '1308 Shwehinthar St, Yangon',
   receptionAddress: 'Mawlamyinegyun, Myanmar',
-  dateYangon: 'February 11, 2027',
+  dateYangon: 'February 11, 2027(Thursday)',
   dateReception: 'February 25, 2027 (Thursday)',
   timeYangon: '9:00 AM',
   timeReception: '5:00 PM - 8:00 PM',
