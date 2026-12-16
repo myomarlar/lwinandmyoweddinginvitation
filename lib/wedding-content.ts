@@ -49,6 +49,7 @@ type LocaleCopy = {
   venue: string
   map: string
   openMap: string
+  yangonMapLink: string
   receptionVenueAddress: string
   back: string
   galleryTitle: string
@@ -123,7 +124,8 @@ const englishCopy: LocaleCopy = {
   timeReception: '5:00 PM',
   venue: 'VENUE',
   map: 'Map',
-  openMap: 'Shwe Hin Thar Monastery - Google Maps',
+  openMap: 'Open map directions',
+  yangonMapLink: 'Shwe Hin Thar Monastery - Google Maps',
   receptionVenueAddress: 'Mawlamyinegyun, Myanmar',
   back: 'Back to home',
   galleryTitle: 'Wedding memories',
@@ -199,7 +201,8 @@ const myanmarCopy: LocaleCopy = {
   timeReception: 'ညနေ ၅:၀၀ နာရီ',
   venue: 'ကျင်းပမည့်နေရာ',
   map: 'မြေပုံ',
-  openMap: 'ရွှေဟင်္သာကျောင်း - Google Maps',
+  openMap: 'လမ်းညွှန်မြေပုံဖွင့်ရန်',
+  yangonMapLink: 'ရွှေဟင်္သာကျောင်း - Google Maps',
   receptionVenueAddress: 'မော်လမြိုင်ကျွန်း၊ မြန်မာ',
   back: 'ပင်မစာမျက်နှာသို့ ပြန်ရန်',
   galleryTitle: 'မင်္ဂလာအမှတ်တရများ',
