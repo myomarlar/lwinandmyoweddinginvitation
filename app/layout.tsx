@@ -8,10 +8,34 @@ const editorial = Cormorant_Garamond({ subsets: ['latin'], variable: '--font-edi
 const body = Inter({ subsets: ['latin'], variable: '--font-body' })
 const myanmar = Noto_Sans_Myanmar({ subsets: ['myanmar'], variable: '--font-noto-myanmar', weight: ['400', '500', '600'] })
 
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+
 export const metadata: Metadata = {
+  metadataBase: new URL(productionHost ? `https://${productionHost}` : 'http://localhost:3000'),
   title: 'Lwin Moe Htun & Myo MarLar | Wedding Celebrations',
-  description: 'Join Lwin Moe Htun and Myo MarLar for their Yangon wedding ceremony and Mawlamyinekyun wedding ceremony.',
-  
+  description: 'Join Lwin Moe Htun and Myo MarLar for their Yangon wedding ceremony and Mawlamyinegyun reception.',
+  applicationName: 'Lwin Moe Htun & Myo MarLar Wedding',
+  keywords: ['Lwin Moe Htun', 'Myo MarLar', 'Yangon wedding', 'Mawlamyinegyun wedding', 'Myanmar wedding'],
+  authors: [{ name: 'Lwin Moe Htun & Myo MarLar' }],
+  creator: 'Lwin Moe Htun & Myo MarLar',
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: ['my_MM'],
+    siteName: 'Lwin Moe Htun & Myo MarLar',
+    title: 'Lwin Moe Htun & Myo MarLar | Wedding Celebrations',
+    description: 'Join us to celebrate our Yangon wedding ceremony and Mawlamyinegyun reception.',
+    url: '/',
+    images: [{ url: '/wedding-hero.png', width: 1200, height: 1800, alt: 'Lwin Moe Htun and Myo MarLar celebrating together' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lwin Moe Htun & Myo MarLar | Wedding Celebrations',
+    description: 'Join us to celebrate our Yangon wedding ceremony and Mawlamyinegyun reception.',
+    images: ['/wedding-hero.png'],
+  },
   generator: 'v0.app',
   icons: {
     icon: [

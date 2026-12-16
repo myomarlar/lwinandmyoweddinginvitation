@@ -4,6 +4,12 @@ A bilingual wedding website for Lwin Moe Htun and Myo MarLar, featuring event in
 
 ## Preview
 
+### Desktop
+
+![Desktop preview of the wedding website](public/readme-homepage-desktop.png)
+
+### Mobile
+
 ![Mobile preview of the wedding website](public/readme-homepage.png)
 
 ## Features
@@ -12,6 +18,7 @@ A bilingual wedding website for Lwin Moe Htun and Myo MarLar, featuring event in
 - Separate pages for the Yangon ceremony and Mawlamyinegyun reception
 - Event dates, times, venue details, and map directions
 - Photo gallery managed through the CMS
+- Search and social metadata, including canonical URLs, Open Graph, and Twitter cards
 - RSVPs and wedding wishes stored in PostgreSQL
 - Moderation page for managing guest responses and wishes
 
