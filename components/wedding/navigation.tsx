@@ -19,7 +19,6 @@ export function Navigation({ lang, setLang }: NavigationProps) {
   const links = [
     { href: '/', label: t.nav.home, active: pathname === '/' },
     { href: '/#celebrations', label: t.nav.celebrations, active: false },
-    { href: '/#story', label: t.nav.story, active: false },
     { href: '/yangon', label: t.traditional, active: pathname === '/yangon' },
     { href: '/mawlamyinekyun', label: lang === 'en' ? 'Mawlamyinegyun Wedding' : t.reception, active: pathname === '/mawlamyinekyun' },
   ]
