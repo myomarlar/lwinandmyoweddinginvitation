@@ -100,15 +100,15 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
   }
 
   return (
-    <section aria-labelledby="wishes-title" className="bg-[#eee8dd] px-5 py-16 md:px-10 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[.85fr_1.15fr] md:items-start md:gap-16">
-        <div>
+    <section aria-labelledby="wishes-title" className="bg-[#eee8dd] px-5 py-16 md:px-10 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[.8fr_1.2fr] md:items-start md:gap-16">
+        <div className="md:pt-4">
           <p className="eyebrow text-[#9a7946]">{labels.wishesKicker}</p>
-          <h2 id="wishes-title" className="mt-4 font-serif text-2xl leading-relaxed italic">{labels.wishesTitle}</h2>
-          <p className="mt-4 text-sm leading-7 text-[#75685f]">{labels.wishesDescription}</p>
+          <h2 id="wishes-title" className="mt-4 max-w-md font-serif text-3xl leading-relaxed italic md:text-4xl">{labels.wishesTitle}</h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-[#75685f]">{labels.wishesDescription}</p>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 border border-[#c7ad7d]/70 bg-[#faf7f1] p-5 sm:p-7">
-          <label className="text-xs tracking-[.08em] text-[#443832]">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5 border border-[#c7ad7d]/70 bg-[#faf7f1] p-5 shadow-[0_18px_45px_rgba(61,28,36,.08)] sm:p-8">
+          <label className="text-sm leading-6 tracking-[.04em] text-[#443832]">
             {labels.wishesName}
             <input
               value={guestName}
@@ -119,7 +119,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
               className="mt-2 block w-full border border-[#ded5c7] bg-white px-4 py-3 text-sm text-[#443832] outline-none transition focus:border-[#9a7946]"
             />
           </label>
-          <label className="text-xs tracking-[.08em] text-[#443832]">
+          <label className="text-sm leading-6 tracking-[.04em] text-[#443832]">
             {labels.wishesMessage}
             <textarea
               value={message}
@@ -139,7 +139,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex min-h-11 items-center justify-center border border-[#3d1c24] bg-[#3d1c24] px-6 py-3 text-xs uppercase tracking-[.13em] text-[#faf7f1] transition hover:border-[#8f6e3d] hover:bg-[#8f6e3d] disabled:cursor-wait disabled:opacity-70"
+              className="inline-flex min-h-11 items-center justify-center border border-[#3d1c24] bg-[#3d1c24] px-6 py-3 text-sm uppercase tracking-[.12em] text-[#faf7f1] transition hover:border-[#8f6e3d] hover:bg-[#8f6e3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a7946] disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting ? '…' : labels.wishesSubmit}
             </button>
@@ -148,12 +148,12 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
           </div>
         </form>
       </div>
-      <div className="mx-auto mt-12 max-w-6xl border-t border-[#c7ad7d]/50 pt-8">
-        <ul aria-live="polite" className="grid gap-x-10 md:grid-cols-2">
+      <div className="mx-auto mt-14 max-w-6xl border-t border-[#c7ad7d]/50 pt-8 md:mt-16">
+        <ul aria-live="polite" className="grid gap-4 md:grid-cols-2">
           {wishes.length === 0
             ? <li className="py-3 text-sm leading-7 text-[#75685f]">{labels.wishesEmpty}</li>
             : wishes.map((wish) => (
-                <li key={wish.id} className="border-b border-[#d9cbb6] py-5 last:border-b-0">
+                <li key={wish.id} className="border border-[#d9cbb6] bg-[#faf7f1] px-5 py-5 transition-colors hover:border-[#b99c69]">
                   {editingWishId === wish.id ? (
                     <form onSubmit={(formEvent) => handleEditSubmit(formEvent, wish.id)} className="flex flex-col gap-3">
                       <label className="sr-only" htmlFor={`edit-wish-name-${wish.id}`}>{labels.wishesName}</label>
@@ -187,7 +187,7 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
                   ) : (
                     <>
                       <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{wish.message}</p>
-                      <p className="mt-2 text-xs tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
+                      <p className="mt-3 text-sm tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
                       {wish.isOwner && (
                         <div className="mt-3 flex flex-wrap gap-4">
                           <button type="button" onClick={() => startEditing(wish)} className="min-h-10 text-xs text-[#3d1c24] underline underline-offset-4">
