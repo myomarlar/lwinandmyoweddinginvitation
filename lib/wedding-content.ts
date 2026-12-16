@@ -84,7 +84,7 @@ type LocaleCopy = {
 const englishCopy: LocaleCopy = {
   coupleFirstName: 'Lwin Moe Htun',
   coupleJoiner: '&',
-  coupleSecondName: 'Myo MarLar Kyaw',
+  coupleSecondName: 'Myo MarLar',
   heroEyebrow: 'WITH JOY IN OUR HEARTS',
   heroLine: 'Together with our families',
   heroSub: 'We invite you to celebrate the beginning of our forever.',
@@ -109,7 +109,7 @@ const englishCopy: LocaleCopy = {
   storyText: 'With gratitude for the people and moments that brought us together, we look forward to celebrating this next chapter with you.',
   gallery: 'A few of our favorite memories',
   thanks: 'Thank you for being part of our story. We cannot wait to celebrate with you.',
-  footer: 'WITH LOVE, LWIN MOE HTUN & MYO MARLAR KYAW',
+  footer: 'WITH LOVE, LWIN MOE HTUN & MYO MARLAR',
   nav: { home: 'Home', celebrations: 'Celebrations', story: 'Our story' },
   traditionalFull: 'Yangon Wedding Ceremony',
   receptionFull: 'Mawlamyinegyun Wedding Reception',
@@ -158,6 +158,9 @@ const englishCopy: LocaleCopy = {
 
 const myanmarCopy: LocaleCopy = {
   ...englishCopy,
+  coupleFirstName: 'လွင်မိုးထွန်း',
+  coupleJoiner: 'နှင့်',
+  coupleSecondName: 'မျိုးမာလာ',
   heroEyebrow: 'မင်္ဂလာသတင်းကောင်း',
   heroLine: 'မိသားစုများနှင့်အတူ',
   heroSub: 'ကျွန်ုပ်တို့၏ မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပါရန် ဖိတ်ကြားအပ်ပါသည်။',
@@ -182,7 +185,7 @@ const myanmarCopy: LocaleCopy = {
   storyText: 'ကျွန်ုပ်တို့၏ ဘဝသစ်အစတွင် သင်နှင့်အတူ ပျော်ရွှင်စွာ ဆင်နွှဲလိုပါသည်။',
   gallery: 'အမှတ်တရ ဓာတ်ပုံများ',
   thanks: 'ကျွန်ုပ်တို့၏ ဇာတ်လမ်းတွင် ပါဝင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။',
-  footer: 'ချစ်ခြင်းများစွာဖြင့်၊ လွင်မိုးထွန်း နှင့် မျိုးမားလာကျော်',
+  footer: 'ချစ်ခြင်းများစွာဖြင့်၊ လွင်မိုးထွန်း နှင့် မျိုးမာလာ',
   nav: { home: 'ပင်မစာမျက်နှာ', celebrations: 'အခမ်းအနားများ', story: 'ကျွန်ုပ်တို့အကြောင်း' },
   traditionalFull: 'ရန်ကုန် မင်္ဂလာအခမ်းအနား',
   receptionFull: 'မော်လမြိုင်ကျွန်း မင်္ဂလာဧည့်ခံပွဲ',

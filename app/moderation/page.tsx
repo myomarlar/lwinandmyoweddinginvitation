@@ -3,7 +3,7 @@ import { isWeddingModerator } from '@/lib/wedding-moderation-auth'
 import { getManageableWeddingWishes } from '@/lib/wedding-wishes'
 
 export const metadata = {
-  title: 'Guest Wish Management | Lwin Moe Htun & Myo MarLar Kyaw',
+  title: 'Guest Wish Management | Lwin Moe Htun & Myo MarLar',
   robots: { index: false, follow: false },
 }
 

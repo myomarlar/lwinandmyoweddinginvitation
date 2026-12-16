@@ -9,8 +9,8 @@ const body = Inter({ subsets: ['latin'], variable: '--font-body' })
 const myanmar = Noto_Sans_Myanmar({ subsets: ['myanmar'], variable: '--font-noto-myanmar', weight: ['400', '500', '600'] })
 
 export const metadata: Metadata = {
-  title: 'Lwin Moe Htun & Myo MarLar Kyaw | Wedding Celebrations',
-  description: 'Join Lwin Moe Htun and Myo MarLar Kyaw for their Yangon wedding ceremony and Mawlamyinekyun wedding ceremony.',
+  title: 'Lwin Moe Htun & Myo MarLar | Wedding Celebrations',
+  description: 'Join Lwin Moe Htun and Myo MarLar for their Yangon wedding ceremony and Mawlamyinekyun wedding ceremony.',
   
   generator: 'v0.app',
   icons: {
