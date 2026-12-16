@@ -6,4 +6,5 @@ export type WeddingWish = {
   guestName: string
   message: string
   createdAt: string
+  isOwner?: boolean
 }

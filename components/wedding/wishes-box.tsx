@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { createWeddingWish } from '@/lib/wedding-wishes-actions'
+import { deleteOwnWeddingWish, editOwnWeddingWish } from '@/lib/wedding-wish-owner-actions'
 import { copy, type Language } from '@/lib/wedding-content'
 import type { WeddingEvent, WeddingWish } from '@/lib/wedding-wishes-types'
 
@@ -18,7 +19,62 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
   const [website, setWebsite] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [editingWishId, setEditingWishId] = useState<number | null>(null)
+  const [editingName, setEditingName] = useState('')
+  const [editingMessage, setEditingMessage] = useState('')
+  const [isSavingEdit, setIsSavingEdit] = useState(false)
+  const [wishActionError, setWishActionError] = useState(false)
   const labels = copy[lang]
+
+  function startEditing(wish: WeddingWish) {
+    setEditingWishId(wish.id)
+    setEditingName(wish.guestName)
+    setEditingMessage(wish.message)
+    setWishActionError(false)
+  }
+
+  function cancelEditing() {
+    setEditingWishId(null)
+    setEditingName('')
+    setEditingMessage('')
+    setWishActionError(false)
+  }
+
+  async function handleEditSubmit(formEvent: FormEvent<HTMLFormElement>, id: number) {
+    formEvent.preventDefault()
+    setIsSavingEdit(true)
+    setWishActionError(false)
+    try {
+      const result = await editOwnWeddingWish({ id, guestName: editingName, message: editingMessage })
+      if (!result.ok) {
+        setWishActionError(true)
+        return
+      }
+      setWishes((current) => current.map((wish) => wish.id === id
+        ? { ...wish, guestName: editingName.trim(), message: editingMessage.trim() }
+        : wish))
+      cancelEditing()
+    } catch {
+      setWishActionError(true)
+    } finally {
+      setIsSavingEdit(false)
+    }
+  }
+
+  async function handleDelete(id: number) {
+    if (!window.confirm(labels.wishesDeleteConfirm)) return
+    setWishActionError(false)
+    try {
+      const result = await deleteOwnWeddingWish(id)
+      if (!result.ok) {
+        setWishActionError(true)
+        return
+      }
+      setWishes((current) => current.filter((wish) => wish.id !== id))
+    } catch {
+      setWishActionError(true)
+    }
+  }
 
   async function handleSubmit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault()
@@ -98,11 +154,56 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
             ? <li className="py-3 text-sm leading-7 text-[#75685f]">{labels.wishesEmpty}</li>
             : wishes.map((wish) => (
                 <li key={wish.id} className="border-b border-[#d9cbb6] py-5 last:border-b-0">
-                  <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{wish.message}</p>
-                  <p className="mt-2 text-xs tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
+                  {editingWishId === wish.id ? (
+                    <form onSubmit={(formEvent) => handleEditSubmit(formEvent, wish.id)} className="flex flex-col gap-3">
+                      <label className="sr-only" htmlFor={`edit-wish-name-${wish.id}`}>{labels.wishesName}</label>
+                      <input
+                        id={`edit-wish-name-${wish.id}`}
+                        value={editingName}
+                        onChange={(event) => setEditingName(event.target.value)}
+                        maxLength={80}
+                        required
+                        className="w-full border border-[#ded5c7] bg-white px-3 py-2 text-sm text-[#443832] outline-none focus:border-[#9a7946]"
+                      />
+                      <label className="sr-only" htmlFor={`edit-wish-message-${wish.id}`}>{labels.wishesMessage}</label>
+                      <textarea
+                        id={`edit-wish-message-${wish.id}`}
+                        value={editingMessage}
+                        onChange={(event) => setEditingMessage(event.target.value)}
+                        maxLength={500}
+                        rows={3}
+                        required
+                        className="w-full resize-y border border-[#ded5c7] bg-white px-3 py-2 text-sm leading-6 text-[#443832] outline-none focus:border-[#9a7946]"
+                      />
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button type="submit" disabled={isSavingEdit} className="min-h-10 border border-[#3d1c24] bg-[#3d1c24] px-4 py-2 text-xs text-[#faf7f1] hover:bg-[#8f6e3d] disabled:opacity-60">
+                          {isSavingEdit ? '…' : labels.wishesSave}
+                        </button>
+                        <button type="button" onClick={cancelEditing} className="min-h-10 px-3 py-2 text-xs text-[#75685f] underline underline-offset-4">
+                          {labels.wishesCancel}
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#443832]">{wish.message}</p>
+                      <p className="mt-2 text-xs tracking-[.04em] text-[#8f6e3d]">{wish.guestName}</p>
+                      {wish.isOwner && (
+                        <div className="mt-3 flex flex-wrap gap-4">
+                          <button type="button" onClick={() => startEditing(wish)} className="min-h-10 text-xs text-[#3d1c24] underline underline-offset-4">
+                            {labels.wishesEdit}
+                          </button>
+                          <button type="button" onClick={() => void handleDelete(wish.id)} className="min-h-10 text-xs text-[#75685f] underline underline-offset-4">
+                            {labels.wishesDelete}
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </li>
               ))}
         </ul>
+        {wishActionError && <p role="alert" className="mt-4 text-sm leading-6 text-[#8c3434]">{labels.wishesError}</p>}
       </div>
     </section>
   )

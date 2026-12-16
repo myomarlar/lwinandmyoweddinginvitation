@@ -9,6 +9,7 @@ import { db } from '@/lib/db'
 import { weddingWishes } from '@/lib/db/schema'
 import type { WeddingEvent } from '@/lib/wedding-wishes-types'
 import { and, eq, inArray } from 'drizzle-orm'
+import { getWeddingWishOwnerToken, hashWeddingWishOwnerToken } from '@/lib/wedding-wish-owner'
 
 const wishSchema = z.object({
   event: z.enum(['yangon', 'reception']),
@@ -23,15 +24,19 @@ export async function createWeddingWish(input: unknown) {
 
   if (parsed.data.website.trim()) return { ok: true as const, wish: null }
 
+  const ownerToken = await getWeddingWishOwnerToken(true)
+  if (!ownerToken) return { ok: false as const }
+
   const wish = await insertWeddingWish({
     event: parsed.data.event as WeddingEvent,
     guestName: parsed.data.guestName,
     message: parsed.data.message,
+    ownerTokenHash: hashWeddingWishOwnerToken(ownerToken),
   })
 
   revalidatePath('/yangon')
   revalidatePath('/mawlamyinekyun')
-  return { ok: true as const, wish }
+  return { ok: true as const, wish: { ...wish, isOwner: true } }
 }
 
 export async function loginModerator(_previousState: { error: string | null }, formData: FormData) {

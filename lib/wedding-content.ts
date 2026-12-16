@@ -72,6 +72,11 @@ type LocaleCopy = {
   wishesSuccess: string
   wishesError: string
   wishesEmpty: string
+  wishesEdit: string
+  wishesDelete: string
+  wishesSave: string
+  wishesCancel: string
+  wishesDeleteConfirm: string
 }
 
 const englishCopy: LocaleCopy = {
@@ -140,6 +145,11 @@ const englishCopy: LocaleCopy = {
   wishesSuccess: 'Thank you! Your wish now appears in the box below.',
   wishesError: 'We could not send your wish. Please try again.',
   wishesEmpty: 'Be the first to leave a wish.',
+  wishesEdit: 'Edit your wish',
+  wishesDelete: 'Delete your wish',
+  wishesSave: 'Save changes',
+  wishesCancel: 'Cancel editing',
+  wishesDeleteConfirm: 'Delete your wish permanently?',
 }
 
 const myanmarCopy: LocaleCopy = {
@@ -206,6 +216,11 @@ const myanmarCopy: LocaleCopy = {
   wishesSuccess: 'ကျေးဇူးတင်ပါသည်။ သင့်ဆုမွန်ကောင်းကို အောက်တွင် တိုက်ရိုက်ဖော်ပြထားပါသည်။',
   wishesError: 'စာတိုပို့၍မရပါ။ ထပ်မံကြိုးစားကြည့်ပါ။',
   wishesEmpty: 'ပထမဆုံး ဆုမွန်ကောင်းရေးပေးသူ ဖြစ်လိုက်ပါ။',
+  wishesEdit: 'သင့်ဆုမွန်ကောင်းကို ပြင်ဆင်ရန်',
+  wishesDelete: 'သင့်ဆုမွန်ကောင်းကို ဖျက်ရန်',
+  wishesSave: 'ပြင်ဆင်ချက်များ သိမ်းရန်',
+  wishesCancel: 'မပြင်ဆင်တော့ပါ',
+  wishesDeleteConfirm: 'သင့်ဆုမွန်ကောင်းကို အပြီးတိုင် ဖျက်မှာ သေချာပါသလား။',
 }
 
 export const copy: Record<Language, LocaleCopy> = {
