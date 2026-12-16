@@ -47,6 +47,9 @@ type LocaleCopy = {
   timeYangon: string
   timeReception: string
   venue: string
+  dateLabel: string
+  timeLabel: string
+  placeLabel: string
   map: string
   openMap: string
   yangonMapLink: string
@@ -121,8 +124,11 @@ const englishCopy: LocaleCopy = {
   dateYangon: 'February 11, 2027',
   dateReception: 'February 25, 2027 (Thursday)',
   timeYangon: '9:00 AM',
-  timeReception: '5:00 PM',
+  timeReception: '5:00 PM - 8:00 PM',
   venue: 'VENUE',
+  dateLabel: 'Date',
+  timeLabel: 'Time',
+  placeLabel: 'Place',
   map: 'Map',
   openMap: 'Open map directions',
   yangonMapLink: 'Shwe Hin Thar Monastery - Google Maps',
@@ -198,8 +204,11 @@ const myanmarCopy: LocaleCopy = {
   dateYangon: '၂၀၂၇ ဖေဖော်ဝါရီ ၁၁ ရက်',
   dateReception: '၂၀၂၇ ဖေဖော်ဝါရီ ၂၅ ရက် (ကြာသပတေးနေ့)',
   timeYangon: 'နံနက် ၉:၀၀ နာရီ',
-  timeReception: 'ညနေ ၅:၀၀ နာရီ',
+  timeReception: 'ညနေ ၅:၀၀ မှ ၈:၀၀ နာရီအထိ',
   venue: 'ကျင်းပမည့်နေရာ',
+  dateLabel: 'ရက်စွဲ',
+  timeLabel: 'အချိန်',
+  placeLabel: 'နေရာ',
   map: 'မြေပုံ',
   openMap: 'လမ်းညွှန်မြေပုံဖွင့်ရန်',
   yangonMapLink: 'ရွှေဟင်္သာကျောင်း - Google Maps',
