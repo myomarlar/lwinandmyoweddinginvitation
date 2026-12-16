@@ -103,7 +103,7 @@ const englishCopy: LocaleCopy = {
   reception: 'Mawlamyinegyun Wedding Ceremony',
   locationYangon: 'Yangon, Myanmar',
   locationReception: 'Mawlamyinegyun, Myanmar',
-  detailsDate: 'FEBRUARY 11, 2027',
+  detailsDate: 'FEBRUARY 11, 2027 (Thursday)',
   receptionDate: 'FEBRUARY 25, 2027 (THURSDAY)',
   countdown: 'COUNTING DOWN TO OUR CELEBRATIONS',
   days: 'Days',
