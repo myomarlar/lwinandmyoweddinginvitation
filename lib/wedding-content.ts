@@ -137,7 +137,7 @@ const englishCopy: LocaleCopy = {
   wishesMessage: 'Your message',
   wishesPlaceholder: 'Write a message for the couple…',
   wishesSubmit: 'Leave a wish',
-  wishesSuccess: 'Your wish has been shared. Thank you!',
+  wishesSuccess: 'Thank you! Your wish will appear after it is reviewed.',
   wishesError: 'We could not send your wish. Please try again.',
   wishesEmpty: 'Be the first to leave a wish.',
 }
@@ -203,7 +203,7 @@ const myanmarCopy: LocaleCopy = {
   wishesMessage: 'စာတို',
   wishesPlaceholder: 'မင်္ဂလာမောင်နှံအတွက် စာတိုရေးပါ…',
   wishesSubmit: 'ဆုမွန်ကောင်းပေးရန်',
-  wishesSuccess: 'ဆုမွန်ကောင်းကို မျှဝေပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။',
+  wishesSuccess: 'ကျေးဇူးတင်ပါသည်။ စိစစ်ပြီးနောက် သင့်ဆုမွန်ကောင်းကို ဖော်ပြပေးပါမည်။',
   wishesError: 'စာတိုပို့၍မရပါ။ ထပ်မံကြိုးစားကြည့်ပါ။',
   wishesEmpty: 'ပထမဆုံး ဆုမွန်ကောင်းရေးပေးသူ ဖြစ်လိုက်ပါ။',
 }

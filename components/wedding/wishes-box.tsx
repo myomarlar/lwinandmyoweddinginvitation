@@ -31,7 +31,6 @@ export function WishesBox({ event, lang, initialWishes }: Props) {
         setStatus('error')
         return
       }
-      if (result.wish) setWishes((current) => [result.wish as WeddingWish, ...current].slice(0, 24))
       setGuestName('')
       setMessage('')
       setWebsite('')

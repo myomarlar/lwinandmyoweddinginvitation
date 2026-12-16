@@ -5,5 +5,6 @@ export const weddingWishes = pgTable('wedding_wishes', {
   event: text('event').notNull(),
   guestName: varchar('guest_name', { length: 80 }).notNull(),
   message: varchar('message', { length: 500 }).notNull(),
+  status: text('status').notNull().default('pending'),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
 })
