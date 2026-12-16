@@ -3,15 +3,17 @@
 import { useActionState, useState, type FormEvent } from 'react'
 import { deleteWeddingWish, editWeddingWish, loginModerator, logoutModerator } from '@/lib/wedding-wishes-actions'
 import type { WeddingWish } from '@/lib/wedding-wishes-types'
+import type { WeddingRsvp } from '@/lib/wedding-rsvps'
 
 type Props = {
   isAuthenticated: boolean
   initialWishes: WeddingWish[]
+  initialRsvps: WeddingRsvp[]
 }
 
 type Feedback = { message: string; kind: 'success' | 'error' }
 
-export function ModerationDashboard({ isAuthenticated, initialWishes }: Props) {
+export function ModerationDashboard({ isAuthenticated, initialWishes, initialRsvps }: Props) {
   const [loginState, loginAction, isLoggingIn] = useActionState(loginModerator, { error: '' })
   const [wishes, setWishes] = useState(initialWishes)
   const [busyId, setBusyId] = useState<number | null>(null)
@@ -92,6 +94,33 @@ export function ModerationDashboard({ isAuthenticated, initialWishes }: Props) {
             </button>
           </form>
         ) : (
+          <>
+          <section aria-labelledby="rsvp-responses-title" className="mt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="rsvp-responses-title" className="font-serif text-xl italic">RSVP responses</h2>
+              <span className="text-sm text-[#75685f]">{initialRsvps.length === 500 ? 'Latest 500 responses' : `${initialRsvps.length} responses`}</span>
+            </div>
+            {initialRsvps.length === 0 ? (
+              <p className="mt-5 border border-[#ded5c7] bg-white p-5 text-sm leading-6 text-[#75685f]">No RSVP responses yet.</p>
+            ) : (
+              <ul className="mt-5 flex flex-col gap-3">
+                {initialRsvps.map((rsvp) => (
+                  <li key={rsvp.id} className="border border-[#ded5c7] bg-white p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[.12em] text-[#8f6e3d]">
+                      <span>{rsvp.event === 'yangon' ? 'Yangon ceremony' : 'Mawlamyinegyun reception'}</span>
+                      <time dateTime={rsvp.createdAt}>{new Date(rsvp.createdAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC</time>
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-medium">{rsvp.guestName}</h3>
+                      <span className={rsvp.attending ? 'text-sm text-[#54704c]' : 'text-sm text-[#75685f]'}>{rsvp.attending ? 'Attending' : 'Unable to attend'}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#75685f]">{rsvp.guestCount} {rsvp.guestCount === 1 ? 'guest' : 'guests'}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <section aria-labelledby="guest-wishes-title" className="mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 id="guest-wishes-title" className="font-serif text-xl italic">Published wishes</h2>
@@ -114,6 +143,7 @@ export function ModerationDashboard({ isAuthenticated, initialWishes }: Props) {
               </ul>
             )}
           </section>
+          </>
         )}
       </div>
     </main>
