@@ -24,7 +24,7 @@ function Countdown({ lang }: { lang: Language }) {
   const [now, setNow] = useState(0)
   useEffect(() => { setNow(Date.now()); const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer) }, [])
   const t = copy[lang]
-  const eventDates = [new Date('2027-02-11T09:00:00+06:30'), new Date('2027-02-25T17:00:00+06:30')]
+  const eventDates = [new Date('2027-02-11T09:00:00+06:30'), new Date('2027-02-23T17:00:00+06:30')]
   return <section className="bg-[#3d1c24] px-6 py-20 text-[#faf7f1] md:py-24"><div className="mx-auto max-w-5xl text-center"><p className="eyebrow text-[#e8d5ad]">{t.countdown}</p><h2 className="mt-4 font-serif text-3xl leading-relaxed italic md:text-4xl">The days until forever</h2><div className="mt-12 grid gap-10 md:grid-cols-2">{eventDates.map((date, index) => { const diff = now === 0 ? 0 : Math.max(0, date.getTime() - now); const values = [Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60]; return <div key={index} className="border-t border-[#e8d5ad]/30 pt-6"><p className="mb-6 text-xs uppercase tracking-[.24em] text-[#e8d5ad]">{index === 0 ? t.traditional : t.reception}</p><div className="flex justify-center gap-5 sm:gap-9">{values.map((value, i) => <div key={i}><span className="font-serif text-3xl sm:text-4xl">{String(value).padStart(2, '0')}</span><span className="mt-2 block text-[9px] uppercase tracking-[.16em] text-white/60">{[t.days, t.hours, t.minutes, t.seconds][i]}</span></div>)}</div></div> })}</div></div></section>
 }
 
